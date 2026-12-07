@@ -54,7 +54,8 @@ For small $R_t$, $\ln(1+R_t) \approx R_t - \tfrac{R_t^2}{2}$, so $r_t \approx R_
 
 ```python
 import numpy as np
-r = np.log(prices / prices.shift(1))     # or np.log(prices).diff()
+
+r = np.log(prices / prices.shift(1))  # or np.log(prices).diff()
 ```
 
 ---
@@ -166,4 +167,4 @@ vol_annual = r.std(ddof=1) * np.sqrt(252)
 
 ---
 
-Previous: [distributions](../01-statistics/distributions.md) · Next: [risk-adjusted metrics](../04-evaluation/risk-adjusted-metrics.md)
+Previous: [regression](../01-statistics/regression.md) · Next: [risk-adjusted metrics](../04-evaluation/risk-adjusted-metrics.md)

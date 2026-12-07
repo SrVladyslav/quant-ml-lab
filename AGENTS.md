@@ -12,7 +12,7 @@ reproducible POCs, failures included. It is for **education and research only, n
 ```
 notes/        theory & formulas (Markdown + LaTeX), numbered folders 00-math ... 05-machine-learning
               plus notes/cheatsheet.md
-src/quant_ml_lab/   Python package (managed with uv, see pyproject.toml)
+src/          Python package (managed with uv, see pyproject.toml), with src/data and src/models
 .agents/skills/     reusable skills for agents (tool-agnostic)
 ```
 

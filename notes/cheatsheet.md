@@ -27,6 +27,20 @@ Notation: $x_1,\dots,x_n$ observations, $P_t$ price at time $t$, $N$ periods per
 | t-statistic | $t = \frac{\bar{x}-\mu_0}{s/\sqrt{n}}$ | mean's distance from $\mu_0$ in standard errors |
 | CLT | $\bar{X}_n \approx \mathcal{N}(\mu,\sigma^2/n)$ | averages look normal for large $n$ |
 
+## Regression ([details](01-statistics/regression.md))
+
+| Name | Formula | In one line |
+|---|---|---|
+| Linear model | $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$ | weighted sum of features plus a constant |
+| MSE / RMSE | $\frac{1}{n}\sum_i (y_i-\hat{y}_i)^2$, $\sqrt{\text{MSE}}$ | average squared miss; RMSE is in the units of $y$ |
+| OLS (normal equations) | $\hat{\boldsymbol{\beta}} = (\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^\top\mathbf{y}$ | exact least-squares fit ($\tilde{\mathbf{X}}$ has a ones column) |
+| Simple slope | $\hat{w} = \text{Cov}(x,y)/\text{Var}(x)$ | one-feature OLS |
+| MSE gradient | $-\frac{2}{n}\mathbf{X}^\top(\mathbf{y}-\hat{\mathbf{y}})$ | direction gradient descent / Adam steps against |
+| Standardization | $z = (x-\mu_{\text{train}})/\sigma_{\text{train}}$ | scale features using train statistics only |
+| $R^2$ | $1-\frac{\sum(y-\hat{y})^2}{\sum(y-\bar{y})^2}$ | skill versus predicting the mean |
+| Out-of-sample $R^2$ | $1-\frac{\sum_{\text{test}}(y-\hat{y})^2}{\sum_{\text{test}}(y-\bar{y}_{\text{train}})^2}$ | can be negative; the honest score |
+| Beta | $\beta = \text{Cov}(r_i,r_m)/\text{Var}(r_m)$ | sensitivity of an asset to the market |
+
 ## Returns ([details](02-markets/returns.md))
 
 | Name | Formula | In one line |
@@ -60,13 +74,13 @@ Notation: $x_1,\dots,x_n$ observations, $P_t$ price at time $t$, $N$ periods per
 import numpy as np
 
 r_simple = prices.pct_change()
-r_log    = np.log(prices).diff()
+r_log = np.log(prices).diff()
 
-vol_ann  = r_log.std(ddof=1) * np.sqrt(252)
-sharpe   = np.sqrt(252) * (r_simple - rf_daily).mean() / (r_simple - rf_daily).std(ddof=1)
+vol_ann = r_log.std(ddof=1) * np.sqrt(252)
+sharpe = np.sqrt(252) * (r_simple - rf_daily).mean() / (r_simple - rf_daily).std(ddof=1)
 
-equity   = (1 + r_simple).cumprod()
-max_dd   = (equity / equity.cummax() - 1).min()
+equity = (1 + r_simple).cumprod()
+max_dd = (equity / equity.cummax() - 1).min()
 ```
 
 ## Common pitfalls
@@ -74,3 +88,6 @@ max_dd   = (equity / equity.cummax() - 1).min()
 - Do not average simple returns across time; use the geometric mean or log returns.
 - The $\sqrt{N}$ annualization assumes uncorrelated returns.
 - A great backtest Sharpe from many tried strategies is often just luck (data snooping).
+- Split time series chronologically (never shuffle) and fit scalers on the training slice only.
+- In-sample $R^2$ always rewards extra features; judge models by out-of-sample $R^2$ against a naive baseline.
+- Keep `y` and predictions both shaped `(n,)` in PyTorch, or `MSELoss` silently broadcasts to `(n, n)`.

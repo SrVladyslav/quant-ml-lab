@@ -26,6 +26,7 @@ $$
 
 ```python
 import numpy as np
+
 np.mean(x)
 ```
 
@@ -74,7 +75,7 @@ $$
 | $s^2$ | sample variance |
 
 ```python
-np.var(x, ddof=1)   # ddof=1 -> divide by n-1 (numpy default is ddof=0!)
+np.var(x, ddof=1)  # ddof=1 -> divide by n-1 (numpy default is ddof=0!)
 ```
 
 > **Gotcha:** `numpy.var` defaults to `ddof=0` (population). `pandas.Series.var()` defaults to `ddof=1` (sample).
@@ -161,6 +162,7 @@ Each deviation is divided by $s$ so the result has no units; cubing keeps the si
 
 ```python
 from scipy.stats import skew
+
 skew(x)
 ```
 
@@ -180,7 +182,8 @@ $$
 
 ```python
 from scipy.stats import kurtosis
-kurtosis(x)   # excess kurtosis by default (Fisher definition)
+
+kurtosis(x)  # excess kurtosis by default (Fisher definition)
 ```
 
 ---

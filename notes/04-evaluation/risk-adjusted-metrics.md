@@ -34,6 +34,7 @@ $$
 
 ```python
 import numpy as np
+
 excess = r - rf_daily
 sharpe = np.sqrt(252) * excess.mean() / excess.std(ddof=1)
 ```

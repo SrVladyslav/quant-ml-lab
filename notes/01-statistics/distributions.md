@@ -78,4 +78,4 @@ $$
 
 ---
 
-Previous: [descriptive statistics](descriptive-statistics.md) · Next: [returns](../02-markets/returns.md)
+Previous: [descriptive statistics](descriptive-statistics.md) · Next: [regression](regression.md)
